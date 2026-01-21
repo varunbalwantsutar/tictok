@@ -1,0 +1,115 @@
+/* Reuse general app styles */
+.settings {
+    background-color: black;
+    height: 100vh;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.settings__header {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: black;
+}
+
+.settings__title {
+    flex: 1;
+    text-align: center;
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.settings__content {
+    flex: 1;
+    overflow-y: scroll;
+}
+
+.settings__section {
+    padding: 20px 0;
+    border-bottom: 8px solid #111;
+}
+
+.settings__sectionTitle {
+    font-size: 13px;
+    font-weight: 600;
+    color: #888;
+    padding: 0 15px 10px;
+    text-transform: uppercase;
+}
+
+.settings__item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    cursor: pointer;
+}
+
+.settings__item:active {
+    background-color: #222;
+}
+
+.settings__icon {
+    font-size: 20px;
+    color: #ccc;
+    margin-right: 15px;
+    width: 24px;
+    text-align: center;
+}
+
+.settings__label {
+    flex: 1;
+    font-size: 15px;
+}
+
+.settings__value {
+    font-size: 13px;
+    color: #888;
+    margin-right: 10px;
+}
+
+.settings__arrow {
+    color: #666;
+    font-size: 14px;
+}
+
+/* Toggle Switch */
+.settings__toggle {
+    width: 44px;
+    height: 24px;
+    background-color: #444;
+    border-radius: 12px;
+    position: relative;
+    transition: background-color 0.2s;
+    cursor: pointer;
+}
+
+.settings__toggle.active {
+    background-color: #58c322;
+}
+
+.settings__toggleDot {
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: left 0.2s;
+}
+
+.settings__toggle.active .settings__toggleDot {
+    left: 22px;
+}
+
+.settings__logout {
+    color: #fe2c55;
+    text-align: center;
+    padding: 20px;
+    font-weight: 600;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+}

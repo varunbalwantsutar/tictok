@@ -1,0 +1,25 @@
+AUDIT REPORT: CURRENT CHAT SYSTEM
+
+1. EXISTENCE
+   - Frontend: `frontend/src/pages/Live.jsx` contains the UI for Live Chat.
+   - Backend: `backend/socket/index.js` exists but handles Video Comments and DMs, NOT Live Chat.
+   - Backend: `backend/models/LiveStream.js` exists.
+
+2. STATE OF "PLAY"
+   - Chat Layout: Fully built in `Live.jsx`.
+   - Data Source: Hardcoded dummy data (`System` welcome message).
+   - Sending Logic: Local React State (`setChatMessages`). No server communication.
+   - Persistence: None. Refreshing the page wipes chat.
+   - Real-time: None.
+
+3. ARCHITECTURE GAP
+   - Missing `LiveMessage` model for unique chat persistence (history).
+   - Missing `live:join`, `live:leave`, `live:message` socket events.
+   - Missing Backend API for fetching recent chat history (e.g., last 50 messages).
+
+4. FILES TO MODIFY
+   - `frontend/src/pages/Live.jsx` (Crucial integration point)
+   - `backend/socket/index.js` (Add live stream events)
+   - `backend/routes/liveRoutes.js` (Add history API)
+   - `backend/controllers/liveController.js` (Add history logic)
+   - `backend/models/LiveMessage.js` (New file)

@@ -1,0 +1,72 @@
+{
+    "users": [
+        {
+            "username": "ivanlord11",
+            "name": "Ivan Lord",
+            "email": "ivan@test.com",
+            "password": "hashedpassword123",
+            "avatar": "https://i.pravatar.cc/150?u=ivan",
+            "followersCount": 1200,
+            "likesCount": 5000,
+            "coins": 100
+        },
+        {
+            "username": "sarah_j",
+            "name": "Sarah Jenkins",
+            "email": "sarah@test.com",
+            "password": "hashedpassword123",
+            "avatar": "https://i.pravatar.cc/150?u=sarah",
+            "followersCount": 450,
+            "likesCount": 1200,
+            "coins": 0
+        }
+    ],
+    "posts": [
+        {
+            "userIndex": 0,
+            "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-girl-in-neon-sign-1232-large.mp4",
+            "description": "Chill vibes only 🎵 #neon #night",
+            "song": "Original Sound - Ivan",
+            "likesCount": 45,
+            "commentsCount": 12
+        },
+        {
+            "userIndex": 1,
+            "videoUrl": "https://assets.mixkit.co/videos/preview/mixkit-tree-with-yellow-flowers-1173-large.mp4",
+            "description": "Nature is beautiful 🌸",
+            "song": "Spring Vibe",
+            "likesCount": 120,
+            "commentsCount": 30
+        }
+    ],
+    "coinPackages": [
+        {
+            "coins": 30,
+            "price": 0.38
+        },
+        {
+            "coins": 350,
+            "price": 4.45
+        },
+        {
+            "coins": 700,
+            "price": 8.85
+        },
+        {
+            "coins": 1400,
+            "price": 17.65
+        },
+        {
+            "coins": 3500,
+            "price": 44.15
+        },
+        {
+            "coins": 7000,
+            "price": 88.25
+        },
+        {
+            "coins": 17500,
+            "price": 220.59
+        }
+    ]
+}

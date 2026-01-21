@@ -1,0 +1,102 @@
+.editProfile {
+    background-color: black;
+    min-height: 100vh;
+    color: white;
+}
+
+.editProfile__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.editProfile__headerTitle {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.editProfile__headerBtn {
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.editProfile__photoSection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px 0;
+}
+
+.editProfile__imageContainer {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.editProfile__image {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    opacity: 0.6;
+}
+
+.editProfile__cameraIcon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 30px;
+    color: white;
+}
+
+.editProfile__changePhotoText {
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.editProfile__fields {
+    padding: 0 15px;
+}
+
+.editProfile__row {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 0;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.editProfile__label {
+    width: 80px;
+}
+
+.editProfile__value {
+    flex: 1;
+    color: rgba(255, 255, 255, 0.5);
+    /* Placeholder like */
+}
+
+/* Specific styling for actual inputs if we want inline editing, 
+   but typically mobile apps open a new modal for each field. 
+   For simplicity, we will use inline inputs styled transparently. */
+.editProfile__input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    font-family: inherit;
+    width: 100%;
+}
+
+.editProfile__rowArrow {
+    color: rgba(255, 255, 255, 0.3);
+    margin-left: 10px;
+}

@@ -1,0 +1,57 @@
+.otpVerification {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.otp__title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.otp__subtitle {
+    font-size: 14px;
+    color: rgba(22, 24, 35, 0.75);
+    margin-bottom: 20px;
+}
+
+.otp__inputs {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.otp__input {
+    width: 45px;
+    height: 48px;
+    font-size: 20px;
+    text-align: center;
+    border: 1px solid rgba(22, 24, 35, 0.12);
+    border-radius: 4px;
+    background: white;
+    outline: none;
+    font-weight: 600;
+}
+
+.otp__input:focus {
+    border-color: #161823;
+}
+
+.otp__timer {
+    font-size: 13px;
+    color: rgba(22, 24, 35, 0.5);
+    margin-bottom: 30px;
+}
+
+.otp__resend {
+    color: #161823;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.otp__resend.disabled {
+    color: rgba(22, 24, 35, 0.34);
+    cursor: default;
+}

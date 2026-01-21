@@ -1,0 +1,255 @@
+.create {
+    background-color: black;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- Camera Preview --- */
+.create__camera {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    background-color: #000;
+}
+
+.create__videoPreview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Transform for selfie mode mirroring */
+    transform: scaleX(-1);
+}
+
+.create__uploadInput {
+    display: none;
+}
+
+/* --- Top Controls --- */
+.create__topControls {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    padding: 0 20px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+    color: white;
+}
+
+.create__soundBadge {
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* --- Right Sidebar Controls --- */
+.create__sideControls {
+    position: absolute;
+    top: 80px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 10;
+    color: white;
+}
+
+.create__controlItem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    cursor: pointer;
+    text-shadow: 1px 1px 2px black;
+}
+
+.create__controlIcon {
+    font-size: 24px;
+    filter: drop-shadow(1px 1px 2px black);
+}
+
+/* --- Bottom Controls (Record) --- */
+.create__bottomControls {
+    position: absolute;
+    bottom: 0px;
+    width: 100%;
+    padding-bottom: 30px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 10;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.create__recordBtn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 4px solid white;
+    /* Outer ring */
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.create__recordBtnInner {
+    width: 60px;
+    height: 60px;
+    background-color: #fe2c55;
+    border-radius: 50%;
+    transition: all 0.2s;
+}
+
+.create__recordBtn.recording .create__recordBtnInner {
+    width: 30px;
+    height: 30px;
+    border-radius: 4px;
+    /* Square stop button */
+}
+
+.create__galleryUpload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.create__galleryIcon {
+    width: 32px;
+    height: 32px;
+    background-color: #333;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    border: 2px solid white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Post Details Step --- */
+.create__details {
+    background-color: black;
+    color: white;
+    height: 100%;
+    padding: 20px;
+    overflow-y: scroll;
+}
+
+.create__detailsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.create__detailsRow {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.create__detailsThumbnail {
+    width: 100px;
+    height: 140px;
+    object-fit: cover;
+    background-color: #222;
+    border-radius: 4px;
+}
+
+.create__captionInput {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 15px;
+    resize: none;
+    font-family: inherit;
+    outline: none;
+}
+
+.create__postBtn {
+    background-color: #fe2c55;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 4px;
+    margin-top: 20px;
+    cursor: pointer;
+}
+
+.create__preview {
+    height: 100%;
+    width: 100%;
+    position: relative;
+    background-color: black;
+}
+
+.create__previewVideo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.create__nextBtn {
+    background-color: #fe2c55;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+}
+
+.create__editToolbar {
+    position: absolute;
+    bottom: 80px;
+    /* Above Next button or replacing it? Next button is at bottom right. Let's place bar at bottom. */
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+    padding-bottom: 20px;
+    z-index: 10;
+}
+
+.create__editTool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: white;
+    cursor: pointer;
+    text-shadow: 1px 1px 2px black;
+}
+
+.create__editIcon {
+    font-size: 20px;
+    filter: drop-shadow(1px 1px 2px black);
+}

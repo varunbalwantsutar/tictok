@@ -1,0 +1,502 @@
+/* Main Wrapper */
+.messages-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #121212;
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+}
+
+/* Layout & Sidebar */
+/* Layout & Sidebar */
+.messages-page {
+    display: flex;
+    flex: 1;
+    background-color: #121212;
+    color: white;
+    width: 100%;
+    margin-top: 60px;
+    /* Default for desktop */
+    overflow: hidden;
+}
+
+@media (max-width: 1000px) {
+    .messages-page {
+        margin-top: 0;
+    }
+
+    .messages-sidebar {
+        width: 80px !important;
+        /* Collapsed sidebar on generic tablet/mobile if we keep side-by-side */
+    }
+
+    .messages-header-title,
+    .message-name,
+    .message-preview,
+    .messages-sidebar-header .messages-settings-btn {
+        display: none;
+        /* Hide text in collapsed mode */
+    }
+
+    .messages-sidebar-header {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .message-item {
+        justify-content: center;
+        padding: 12px 0;
+    }
+
+    .message-info {
+        display: none;
+    }
+
+    .messages-search-container {
+        display: none !important;
+        /* Hide internal search on small screens for now or adapt */
+    }
+}
+
+/* Mobile specific override if we want full screen logic (not implemented fully here but safe fallback) */
+@media (max-width: 768px) {
+    .messages-sidebar {
+        width: 100% !important;
+        display: flex;
+    }
+
+    .messages-content-area {
+        display: none;
+        /* In a real app we'd toggle view */
+    }
+
+    /* If a conversation is selected, we'd invert this. 
+        But for now, sticking to the user's desktop-focused request context */
+}
+
+.messages-sidebar {
+    width: 356px;
+    background-color: #121212;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.messages-search-container {
+    padding: 10px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.messages-search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.messages-search-icon {
+    position: absolute;
+    left: 12px;
+    color: #888;
+}
+
+.messages-search-input {
+    width: 100%;
+    background-color: #252525;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 10px 10px 40px;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.messages-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+    height: 60px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.0);
+    flex-shrink: 0;
+}
+
+.messages-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.messages-back-btn {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.messages-back-btn:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.messages-header-title {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.messages-settings-btn {
+    cursor: pointer;
+}
+
+.messages-content-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #121212;
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    min-width: 0;
+}
+
+/* Message List Items */
+.messages-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.message-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 24px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    gap: 12px;
+}
+
+.message-item:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.message-item.active {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.message-avatar img {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+.message-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.message-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.message-time {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    flex-shrink: 0;
+}
+
+.message-preview {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.2;
+}
+
+/* Chat Content Area */
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.chat-header {
+    height: 60px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.chat-header-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.chat-header-name {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.chat-body {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.chat-message {
+    max-width: 65%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.4;
+    position: relative;
+    word-wrap: break-word;
+}
+
+.chat-message.received {
+    align-self: flex-start;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: white;
+    border-bottom-left-radius: 2px;
+}
+
+.chat-message.sent {
+    align-self: flex-end;
+    background-color: rgba(254, 44, 85, 0.8);
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.chat-timestamp {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+    margin-top: 4px;
+    text-align: right;
+}
+
+.chat-input-area {
+    padding: 20px 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.chat-input {
+    flex: 1;
+    background-color: rgba(255, 255, 255, 0.08);
+    border: none;
+    border-radius: 20px;
+    padding: 12px 16px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+}
+
+.chat-input::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.chat-send-btn {
+    color: #fe2c55;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px;
+    transition: opacity 0.2s;
+}
+
+.chat-send-btn:hover {
+    opacity: 0.8;
+}
+
+.messages-list-empty {
+    margin-top: 20px;
+    padding: 0 24px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: left;
+}
+
+.messages-empty-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+/* --- Message Modal Styles --- */
+.msg-settings-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.msg-settings-modal {
+    background-color: #252525;
+    width: 400px;
+    border-radius: 8px;
+    padding: 24px;
+    position: relative;
+    color: white;
+}
+
+.msg-settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.msg-settings-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.msg-settings-close-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+    padding: 0;
+    display: flex;
+}
+
+.msg-settings-subtitle {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.msg-settings-desc {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+.msg-settings-options {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+}
+
+.msg-settings-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+/* Custom Radio Button */
+.msg-radio-outer {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.34);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.msg-settings-option.selected .msg-radio-outer {
+    border-color: #fe2c55;
+    border-width: 6px;
+    /* Simulate the dot by making border thick or use inner div */
+    /* Screenshot shows a specific filled dot style. Let's stick to inner div logic for cleanliness */
+    border-width: 2px;
+}
+
+.msg-radio-inner {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #fe2c55;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.msg-settings-option.selected .msg-radio-inner {
+    opacity: 1;
+}
+
+.msg-settings-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.msg-btn {
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.msg-btn-cancel {
+    background-color: transparent;
+    color: white;
+}
+
+.msg-btn-cancel:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+.msg-btn-save {
+    background-color: #2F2F2F;
+    color: rgba(255, 255, 255, 0.34);
+    border: none;
+}
+
+/* If valid/selected logic existed, we would toggle active class */
+.msg-btn-save.active {
+    background-color: #fe2c55;
+    color: white;
+}

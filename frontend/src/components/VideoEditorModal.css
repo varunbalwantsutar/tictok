@@ -1,0 +1,214 @@
+.video-editor-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.2s ease-out;
+}
+
+.video-editor-container {
+    width: 900px;
+    height: 600px;
+    background: #121212;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: white;
+    font-family: 'ProximaNova', sans-serif;
+}
+
+.editor-header {
+    height: 60px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px;
+}
+
+.editor-title {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.editor-close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+}
+
+.editor-close-btn:hover {
+    opacity: 1;
+}
+
+.editor-body {
+    flex: 1;
+    display: flex;
+    height: calc(100% - 60px);
+}
+
+.editor-preview-area {
+    flex: 1;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 20px;
+}
+
+.editor-video-preview {
+    max-height: 100%;
+    max-width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.editor-controls-sidebar {
+    width: 300px;
+    background: #1c1c1c;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-tabs {
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.editor-tab {
+    flex: 1;
+    padding: 16px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: #888;
+    transition: all 0.2s;
+}
+
+.editor-tab.active {
+    color: #fff;
+    border-bottom: 2px solid #FE2C55;
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.editor-tools-panel {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.filter-option {
+    background: #2a2a2a;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    transition: transform 0.2s, border 0.2s;
+    border: 2px solid transparent;
+}
+
+.filter-option:hover {
+    transform: translateY(-2px);
+    background: #333;
+}
+
+.filter-option.active {
+    border-color: #FE2C55;
+    background: #333;
+}
+
+.filter-preview-box {
+    height: 80px;
+    background: #000;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.filter-name {
+    font-size: 13px;
+    text-align: center;
+    color: #ddd;
+}
+
+.editor-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-editor-cancel {
+    padding: 10px 24px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-editor-save {
+    padding: 10px 24px;
+    border-radius: 4px;
+    border: none;
+    background: #FE2C55;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.btn-editor-save:hover {
+    background: #e0274b;
+}
+
+/* Dummy Trim Slider */
+.trim-tool {
+    padding: 20px 0;
+}
+
+.trim-track {
+    height: 40px;
+    background: #333;
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+}
+
+.trim-bar {
+    height: 100%;
+    background: rgba(254, 44, 85, 0.2);
+    border: 2px solid #FE2C55;
+    width: 60%;
+    border-radius: 4px;
+    position: relative;
+    cursor: grab;
+}

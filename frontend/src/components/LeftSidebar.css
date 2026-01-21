@@ -1,0 +1,281 @@
+.leftSidebar {
+    width: 240px;
+    height: 100%;
+    background-color: black;
+    color: white;
+    border-right: 1px solid #222;
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    /* Slightly tighter padding */
+    box-sizing: border-box;
+    overflow-y: auto;
+    flex-shrink: 0;
+    transition: width 0.3s ease;
+}
+
+/* Scrollbar styling */
+.leftSidebar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.leftSidebar::-webkit-scrollbar-thumb {
+    background-color: #333;
+    border-radius: 3px;
+}
+
+.leftSidebar.collapsed {
+    width: 70px;
+}
+
+/* Search Button */
+.leftSidebar__searchBtn {
+    background-color: #1f1f1f;
+    /* Dark grey pill */
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 20px;
+    /* Pill shape */
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    color: rgba(255, 255, 255, 0.75);
+    font-weight: 500;
+    gap: 12px;
+    border: 1px solid transparent;
+}
+
+.leftSidebar__searchBtn:hover {
+    background-color: #2a2a2a;
+    border-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Menu Items */
+.leftSidebar__menu {
+    border-bottom: 1px solid #222;
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+
+.leftSidebar__item {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-size: 16px;
+    font-weight: 700;
+    /* Bold text for menu */
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.leftSidebar__item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.leftSidebar__item.active {
+    color: #fe2c55;
+}
+
+.leftSidebar__icon {
+    font-size: 22px;
+    margin-right: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.leftSidebar__text {
+    font-family: 'Proxima Nova', system-ui, sans-serif;
+}
+
+
+/* Get Coins CTA */
+.leftSidebar__coinsCta {
+    padding: 12px 0;
+    border-bottom: 1px solid #222;
+    margin-bottom: 12px;
+}
+
+.btn-get-coins {
+    background: linear-gradient(90deg, #ff0050 0%, #00f2ea 100%);
+    /* Adjusted gradient fallback or solid brand color */
+    background: #fe2c55;
+    /* Solid brand red */
+    color: white;
+    width: 100%;
+    padding: 10px;
+    border-radius: 4px;
+    /* Slightly rounded rect */
+    border: none;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: opacity 0.2s;
+}
+
+.btn-get-coins:hover {
+    opacity: 0.9;
+}
+
+.icon-coin-spin {
+    animation: spinCoin 3s infinite linear;
+}
+
+@keyframes spinCoin {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+
+/* LIVE Creators List */
+.leftSidebar__liveList {
+    margin-bottom: 20px;
+}
+
+.liveList-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 16px;
+    padding: 0 4px;
+}
+
+.liveList-refresh {
+    cursor: pointer;
+}
+
+.liveList-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.liveList-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.liveList-avatar-container {
+    position: relative;
+    margin-right: 12px;
+}
+
+.liveList-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #fe2c55;
+    /* Live indicator ring */
+    padding: 1px;
+}
+
+.liveList-info {
+    flex: 1;
+    overflow: hidden;
+}
+
+.liveList-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.liveList-handle {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.liveList-viewers {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    /* Viewer count */
+    font-weight: 600;
+}
+
+/* ... existing styles ... */
+
+/* Creator Mode Overrides (Light Theme) */
+.leftSidebar.creator-mode {
+    background-color: white !important;
+    color: #161823 !important;
+    border-right: 1px solid #e0e0e0;
+}
+
+.leftSidebar.creator-mode .leftSidebar__item {
+    color: #161823;
+}
+
+.leftSidebar.creator-mode .leftSidebar__item:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.leftSidebar.creator-mode .leftSidebar__item.active {
+    color: #fe2c55;
+    /* Keep brand color for active state */
+    background-color: rgba(254, 44, 85, 0.06);
+    /* Subtle pink background for active */
+}
+
+/* Footer in creator mode */
+.leftSidebar.creator-mode .leftSidebar__footer {
+    color: rgba(22, 24, 35, 0.5);
+}
+
+/* --- New Creator Sidebar Specifics --- */
+.creator-upload-btn-large {
+    background-color: #fe2c55;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 4px;
+    /* Standard rect with slight radius */
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: background-color 0.2s;
+}
+
+.creator-upload-btn-large:hover {
+    background-color: #ef2a50;
+}
+
+.creator-section {
+    margin-bottom: 24px;
+    border-bottom: 1px solid transparent;
+    /* No separator lines in SS */
+}
+
+.creator-section-title {
+    padding: 0 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(22, 24, 35, 0.5);
+    /* Light grey text */
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

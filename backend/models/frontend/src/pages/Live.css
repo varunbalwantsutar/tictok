@@ -1,0 +1,290 @@
+.liveSetup {
+    background-color: black;
+    height: 100vh;
+    width: 100%;
+    color: white;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.liveSetup__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    filter: blur(20px);
+    opacity: 0.5;
+}
+
+.liveSetup__background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.liveSetup__cameraLayer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background-color: #111;
+    /* Fallback for camera */
+}
+
+.liveSetup__cameraPreview {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.liveSetup__ui {
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.4) 0%, transparent 40%, rgba(0, 0, 0, 0.8) 100%);
+}
+
+.liveSetup__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.liveSetup__form {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 12px;
+    padding: 15px;
+    backdrop-filter: blur(10px);
+    display: flex;
+    gap: 15px;
+}
+
+.liveSetup__thumbUpload {
+    width: 80px;
+    height: 80px;
+    background-color: #333;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.liveSetup__inputs {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.liveSetup__titleInput {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    padding-bottom: 5px;
+    outline: none;
+}
+
+.liveSetup__category {
+    font-size: 13px;
+    color: #fe2c55;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.liveSetup__goLiveBtn {
+    background-color: #fe2c55;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: auto;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(254, 44, 85, 0.4);
+}
+
+/* Live Stream View */
+.liveStream {
+    height: 100vh;
+    background-color: #111;
+    position: relative;
+    overflow: hidden;
+}
+
+.liveStream__video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.liveStream__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 20%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.liveStream__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.liveStream__hostInfo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 4px 10px 4px 4px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+}
+
+.liveStream__avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid white;
+}
+
+.liveStream__username {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.liveStream__meta {
+    display: flex;
+    gap: 10px;
+}
+
+.liveStream__viewerCount {
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.liveStream__close {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.liveStream__bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.liveStream__chat {
+    height: 200px;
+    overflow-y: scroll;
+    mask-image: linear-gradient(to bottom, transparent, black 20%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.liveStream__chatMsg {
+    font-size: 13px;
+    margin-bottom: 6px;
+    text-shadow: 1px 1px 2px black;
+}
+
+.liveStream__chatUser {
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.liveStream__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.liveStream__input {
+    flex: 1;
+    background-color: rgba(0, 0, 0, 0.4);
+    border: none;
+    border-radius: 20px;
+    padding: 10px 15px;
+    color: white;
+    backdrop-filter: blur(5px);
+}
+
+.liveStream__input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.liveStream__iconBtn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    border: none;
+}
+
+.liveStream__giftBtn {
+    background-color: #fe2c55;
+    /* Highlight gift button */
+}
+
+/* Floating Hearts Animation (Simplified) */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-200px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+.liveStream__heart {
+    position: absolute;
+    bottom: 80px;
+    right: 20px;
+    font-size: 24px;
+    animation: floatUp 2s ease-out forwards;
+    pointer-events: none;
+}

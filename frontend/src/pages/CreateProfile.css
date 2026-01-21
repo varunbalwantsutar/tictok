@@ -1,0 +1,161 @@
+.createProfile {
+    width: 100%;
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 40px;
+    box-sizing: border-box;
+}
+
+.cp__photoContainer {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+
+.cp__photoIcon {
+    font-size: 30px;
+    color: #888;
+}
+
+.cp__photoInput {
+    display: none;
+}
+
+.cp__editIcon {
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    background: white;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    font-size: 14px;
+    color: black;
+}
+
+.cp__inputGroup {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.cp__label {
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: block;
+    color: rgba(255, 255, 255, 0.12);
+    /* Actually usually label is white or light gray. */
+    color: #3f3f3f;
+    /* Wait, dark theme. */
+    color: #4a4a4a;
+}
+
+/* Overriding label for dark theme specifically */
+.loginPage .cp__label,
+.cp__label {
+    color: #484848;
+    /* Looking at screenshot: "Username" text is very dark gray/almost black invisible? No, it's visibly "Username" in dark blue/grey? 
+    Wait, looking closely at the screenshot "uploaded_image_1766763715097.png":
+    Background is black.
+    "Create Profile" is white.
+    "Add your details to get started" is dark gray.
+    "Username" label is dark gray/blue? actually it looks like #333 or something dark but visible. 
+    Actually, mostly in dark mode labels are light. Use light gray/white for visibility unless screenshot says otherwise. 
+    The screenshot has labels "Username" and "Bio" in a DARK color, barely visible against the black background. Like a dark blue-gray. 
+    That seems like a design choice or maybe disabled state? 
+    Let's look at the input text "Enter username", that is gray.
+    The labels "Username" and "Bio" seem to be a dark #1e2029 or similar. 
+    However, standard dark mode usually has white/light labels. 
+    I will make them a visible dark gray or light gray. Let's stick to valid perceptible contrast: Light Gray.
+    Wait, resizing the image... The labels "Username" look like specific dark purple/blue color. 
+    Let's use a standard light gray for usability, user can correct if they strictly want that invisible look.
+    Actually looking at "Enter username", it's light gray.
+    The Label "Username" is VERY dark. I will try to match it but maybe make it slightly legible. #333 text on #000 bg is bad. 
+    I'll assume it's supposed to be visible: #888.
+    */
+    color: #888;
+}
+
+.cp__input {
+    width: 100%;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    border: 1px solid transparent;
+    padding: 0 12px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    color: white;
+    caret-color: #fe2c55;
+}
+
+.cp__input:focus {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cp__input::placeholder {
+    color: rgba(255, 255, 255, 0.34);
+}
+
+.cp__bioInput {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    border: 1px solid transparent;
+    padding: 12px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    resize: none;
+    font-family: inherit;
+    color: white;
+    caret-color: #fe2c55;
+}
+
+.cp__bioInput:focus {
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cp__bioInput::placeholder {
+    color: rgba(255, 255, 255, 0.34);
+}
+
+.cp__charCount {
+    text-align: right;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.34);
+    margin-top: 4px;
+}
+
+.cp__skip {
+    margin-top: 15px;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.cp__skip:hover {
+    color: white;
+}
+
+.otp__subtitle {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 14px;
+    margin-top: -10px;
+    margin-bottom: 20px;
+}

@@ -1,0 +1,209 @@
+.loginPage {
+    background-color: #000000;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+    /* Simplified font for now */
+}
+
+.loginContainer {
+    background-color: #121212;
+    /* Dark card background */
+    width: 100%;
+    max-width: 400px;
+    /* Slightly narrower to match screenshot */
+    border-radius: 8px;
+    padding: 40px 0 0 0;
+    /* Padding top, others handled by children */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    color: white;
+}
+
+.loginTitle {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: white;
+    text-align: center;
+}
+
+.loginButtons {
+    width: 100%;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-sizing: border-box;
+}
+
+.loginButton {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 44px;
+    padding: 0 12px;
+    border: none;
+    background-color: #262626;
+    /* Dark grey buttons */
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.2s;
+    border-radius: 4px;
+    /* Slightly rounded */
+}
+
+.loginButton:hover {
+    background-color: #333333;
+}
+
+.loginButtonIcon {
+    position: absolute;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.positionRelative {
+    position: relative;
+}
+
+.lastLoginBadge {
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    background-color: #2af1ff;
+    /* Cyan/Teal color */
+    color: black;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+    /* Creating the little speech bubble triangle is complex in pure CSS without pseudo-elements, 
+       but simplified badge for now is fine. */
+}
+
+.lastLoginBadge::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 10px;
+    border-width: 4px 4px 0;
+    border-style: solid;
+    border-color: #2af1ff transparent transparent transparent;
+}
+
+
+.loginExpand {
+    display: flex;
+    justify-content: center;
+    color: #888;
+    margin-top: 5px;
+    cursor: pointer;
+}
+
+.loginDivider {
+    width: 100%;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    margin: 20px 0;
+    box-sizing: border-box;
+    color: #888;
+    font-size: 13px;
+}
+
+.loginDividerLine {
+    flex: 1;
+    height: 1px;
+    background-color: #333;
+}
+
+.loginDividerText {
+    margin: 0 10px;
+}
+
+.guestButton {
+    width: calc(100% - 80px);
+    /* 40px padding on each side */
+    height: 48px;
+    background-color: #fe2c55;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.guestButton:hover {
+    background-color: #e02548;
+}
+
+.loginFooterTerms {
+    padding: 0 40px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    color: #666;
+    /* Grey text */
+    text-align: center;
+    line-height: 1.5;
+}
+
+.loginFooterTerms span {
+    font-weight: 600;
+    color: #888;
+    /* Slightly lighter grey for links or keep same? */
+    cursor: pointer;
+}
+
+.loginFooterTerms span:hover {
+    text-decoration: underline;
+}
+
+.loginBottomNav {
+    width: 100%;
+    border-top: 1px solid #262626;
+    padding: 20px 0;
+    margin-top: auto;
+    /* Push to bottom if container has height */
+    background-color: #121212;
+    border-radius: 0 0 8px 8px;
+    display: flex;
+    justify-content: center;
+}
+
+.loginBottomNavContent {
+    display: flex;
+    align-items: center;
+    font-size: 15px;
+}
+
+.loginBottomNav p {
+    color: white;
+    margin: 0;
+}
+
+.loginBottomNav span {
+    color: #fe2c55;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 5px;
+}
+
+.loginBottomNav span:hover {
+    text-decoration: underline;
+}
